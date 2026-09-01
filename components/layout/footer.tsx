@@ -1,136 +1,149 @@
 import Link from "next/link";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaLinkedin,
-  FaTiktok,
-  FaXTwitter,
-  FaYoutube,
-} from "react-icons/fa6";
+
+const categories = [
+  { name: "Politics", href: "/politics" },
+  { name: "Sports", href: "/sports" },
+  { name: "Technology", href: "/technology" },
+  { name: "Business", href: "/business" },
+  { name: "Entertainment", href: "/entertainment" },
+  { name: "Lifestyle", href: "/lifestyle" },
+];
+
+const company = [
+  { name: "About Kelu", href: "/about" },
+  { name: "Contact", href: "/contact" },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-slate-800 bg-slate-950">
-      <div className="mx-auto max-w-7xl px-6 py-14">
+    <footer className="mt-24 border-t border-slate-800 bg-slate-950">
+      <div className="mx-auto max-w-7xl px-6 py-16">
 
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
 
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="text-3xl font-black tracking-tight text-white"
+            >
+              Kelu<span className="text-orange-500">.</span>
+            </Link>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-orange-500">
-
-                <span className="text-xl font-bold text-white">
-                  K
-                </span>
-
-              </div>
-
-              <div>
-
-                <h2 className="text-2xl font-black text-white">
-                  Kelu Digital
-                </h2>
-
-                <p className="text-xs uppercase tracking-widest text-slate-400">
-                  Generation Next News
-                </p>
-
-              </div>
-
-            </div>
-
-            <p className="mt-6 text-sm leading-7 text-slate-400">
-              Kelu Digital is an AI-powered digital newsroom delivering
-              verified news, entertainment, sports, business, technology,
-              and African stories for the next generation.
+            <p className="mt-5 max-w-xs text-sm leading-6 text-slate-400">
+              Gen-Z news for a rapidly changing world. Smarter stories,
+              real conversations, and the information that matters.
             </p>
 
+            {/* Social Links */}
+            <div className="mt-6 flex gap-3">
+
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-800 text-xs font-bold text-slate-400 transition hover:border-orange-500 hover:text-orange-500"
+              >
+                IG
+              </a>
+
+              <a
+                href="#"
+                aria-label="X"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-800 text-sm font-bold text-slate-400 transition hover:border-orange-500 hover:text-orange-500"
+              >
+                X
+              </a>
+
+              <a
+                href="#"
+                aria-label="YouTube"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-800 text-xs font-bold text-slate-400 transition hover:border-orange-500 hover:text-orange-500"
+              >
+                YT
+              </a>
+
+              <a
+                href="mailto:hello@keludigital.com"
+                aria-label="Email"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-800 text-xs font-bold text-slate-400 transition hover:border-orange-500 hover:text-orange-500"
+              >
+                @
+              </a>
+
+            </div>
           </div>
 
-          {/* Navigation */}
+          {/* Categories */}
           <div>
-
-            <h3 className="mb-5 text-lg font-bold text-white">
-              Navigation
+            <h3 className="font-bold text-white">
+              Categories
             </h3>
 
-            <ul className="space-y-3 text-slate-400">
-
-              <li><Link href="/">Home</Link></li>
-
-              <li><Link href="/news">News</Link></li>
-
-              <li><Link href="/sports">Sports</Link></li>
-
-              <li><Link href="/technology">Technology</Link></li>
-
-              <li><Link href="/business">Business</Link></li>
-
+            <ul className="mt-5 space-y-3">
+              {categories.map((category) => (
+                <li key={category.href}>
+                  <Link
+                    href={category.href}
+                    className="text-sm text-slate-400 transition hover:text-orange-500"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
-
           </div>
 
           {/* Company */}
           <div>
-
-            <h3 className="mb-5 text-lg font-bold text-white">
-              Company
+            <h3 className="font-bold text-white">
+              Kelu Digital
             </h3>
 
-            <ul className="space-y-3 text-slate-400">
-
-              <li><Link href="/about">About Us</Link></li>
-
-              <li><Link href="/contact">Contact</Link></li>
-
-              <li><Link href="/live">Live News</Link></li>
-
-              <li><Link href="/trending">Trending</Link></li>
-
+            <ul className="mt-5 space-y-3">
+              {company.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-slate-400 transition hover:text-orange-500"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
-
           </div>
 
-          {/* Social */}
+          {/* Newsletter */}
           <div>
-
-            <h3 className="mb-5 text-lg font-bold text-white">
-              Follow Us
+            <h3 className="font-bold text-white">
+              Stay in the loop
             </h3>
 
-            <div className="flex gap-4 text-2xl">
-
-              <FaFacebook className="cursor-pointer text-slate-400 transition hover:text-blue-500" />
-
-              <FaInstagram className="cursor-pointer text-slate-400 transition hover:text-pink-500" />
-
-              <FaXTwitter className="cursor-pointer text-slate-400 transition hover:text-white" />
-
-              <FaYoutube className="cursor-pointer text-slate-400 transition hover:text-red-500" />
-
-              <FaTiktok className="cursor-pointer text-slate-400 transition hover:text-cyan-400" />
-
-              <FaLinkedin className="cursor-pointer text-slate-400 transition hover:text-blue-400" />
-
-            </div>
-
-            <p className="mt-8 text-sm text-slate-500">
-
-              © {new Date().getFullYear()}
-
-              <br />
-
-              Kelu Digital.
-
-              <br />
-
-              All Rights Reserved.
-
+            <p className="mt-4 text-sm leading-6 text-slate-400">
+              Get the biggest stories and trending conversations delivered
+              to your inbox.
             </p>
 
+            <Link
+              href="/contact"
+              className="mt-5 inline-block rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+            >
+              Subscribe
+            </Link>
           </div>
+
+        </div>
+
+        {/* Bottom */}
+        <div className="mt-16 flex flex-col gap-4 border-t border-slate-800 pt-8 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+
+          <p>
+            © {new Date().getFullYear()} Kelu Digital. All rights reserved.
+          </p>
+
+          <p>
+            Smarter News. Trusted Truth.
+          </p>
 
         </div>
 
