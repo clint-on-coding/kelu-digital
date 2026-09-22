@@ -46,16 +46,9 @@ export default function LatestNews() {
           !error &&
           articles.slice(0, 5).map((article, index) => (
             <a
-              key={article.url}
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`block p-6 transition hover:bg-slate-800 ${
-                index !== Math.min(articles.length, 5) - 1
-                  ? "border-b border-slate-800"
-                  : ""
-              }`}
-            >
+  key={article.url}
+  href={`/news/${article.slug}`}
+              >
               <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                   <span className="rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">

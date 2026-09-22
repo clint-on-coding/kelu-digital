@@ -4,7 +4,6 @@ import Hero from "@/components/hero/Hero";
 import TrendingTopics from "@/components/hero/TrendingTopics";
 import FeaturedStory from "@/components/hero/FeaturedStory";
 import NewsGrid from "@/components/news/NewsGrid";
-import LatestNews from "@/components/news/LatestNews";
 import NewsTrendingTopics from "@/components/news/TrendingTopics";
 import PopularNews from "@/components/news/PopularNews";
 import EditorsPick from "@/components/news/EditorsPick";
@@ -24,8 +23,6 @@ export default function Home() {
       <FeaturedStory />
 
       <NewsGrid />
-
-      <LatestNews />
 
       <NewsTrendingTopics />
     

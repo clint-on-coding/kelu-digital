@@ -1,16 +1,20 @@
 "use client";
 
 import { Radio } from "lucide-react";
-
-const headlines = [
-  "Kenya launches Africa's largest AI innovation hub",
-  "Arsenal complete record signing ahead of new season",
-  "OpenAI unveils next-generation newsroom tools",
-  "Bitcoin surges as global markets rally",
-  "Kelu Digital introduces AI Confidence Score",
-];
+import { useNews } from "@/hooks/useNews";
 
 export default function BreakingTicker() {
+  const { articles, loading } = useNews();
+
+  if (loading || !articles?.length) {
+    return null;
+  }
+
+  const headlines = articles
+    .slice(0, 8)
+    .map((article) => article.title)
+    .filter(Boolean);
+
   return (
     <section className="border-y border-slate-800 bg-slate-900/70 backdrop-blur-md">
       <div className="mx-auto flex h-12 max-w-7xl items-center overflow-hidden px-6">
@@ -24,6 +28,7 @@ export default function BreakingTicker() {
         {/* Headlines */}
         <div className="overflow-hidden whitespace-nowrap">
           <div className="animate-[ticker_30s_linear_infinite] inline-flex gap-12">
+
             {headlines.map((headline, index) => (
               <span
                 key={index}
@@ -42,6 +47,7 @@ export default function BreakingTicker() {
                 🔹 {headline}
               </span>
             ))}
+
           </div>
         </div>
 

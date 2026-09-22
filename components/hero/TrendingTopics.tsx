@@ -2,19 +2,23 @@
 
 import Link from "next/link";
 import { TrendingUp, Hash } from "lucide-react";
-
-const topics = [
-  "AI",
-  "Kenya",
-  "Football",
-  "Climate",
-  "Politics",
-  "Startups",
-  "Music",
-  "Business",
-];
+import { useNews } from "@/hooks/useNews";
 
 export default function TrendingTopics() {
+  const { articles, loading } = useNews();
+
+  if (loading || !articles?.length) {
+    return null;
+  }
+
+  const topics = Array.from(
+    new Set(
+      articles
+        .map((article) => article.category)
+        .filter(Boolean)
+    )
+  ).slice(0, 8);
+
   return (
     <section className="mx-auto mt-16 max-w-7xl px-6">
 
@@ -37,7 +41,7 @@ export default function TrendingTopics() {
 
           <Link
             key={topic}
-            href={`/search?q=${topic}`}
+            href={`/search?q=${encodeURIComponent(topic as string)}`}
             className="group flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-6 py-3 transition duration-300 hover:border-orange-500 hover:bg-orange-500"
           >
 
